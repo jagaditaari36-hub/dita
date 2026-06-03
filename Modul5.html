@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Wifi Indonesiaku</title>
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        #map {
+            height: 100vh;
+            width: 100%;
+            /* Border baru */
+            border: 5px solid #00060c;
+            border-radius: 15px;
+        }
+        
+        .info-panel {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 1000;
+            font-size: 12px;
+            pointer-events: none;
+        }
+        
+        .custom-control {
+            background: rgb(18, 18, 18);
+            padding: 5px;
+            border-radius: 15px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div class="info-panel">
+        <strong>Selamat Datang di Peta Wifi Nusantara</strong><br>
+        Geser dan zoom untuk menjelajahi peta
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. INISIALISASI PETA (KOORDINAT & ZOOM)
+        // ==========================================
+        var map = L.map('map').setView([-6.9146, 107.6098], 13);
+        // KOORDINAT: Gedung Sate, Bandung
+        // ZOOM: 13 (0 = dunia, 18 = sangat dekat)
+        
+        // ==========================================
+        // 2. TAMBAHKAN BASEMAP (PETA DASAR)
+        // ==========================================
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+            maxZoom: 19
+        }).addTo(map);
+        
+        // ==========================================
+        // 3. TAMBAHKAN SCALE BAR (SKALA PETA)
+        // ==========================================
+        L.control.scale({
+            metric: true,
+            imperial: false,
+            position: 'bottomright'
+        }).addTo(map);
+        
+        // ==========================================
+        // 4. TAMBAHKAN MARKER CONTOH
+        // ==========================================
+        
+        var marker1 = L.marker([-6.9146, 107.6098]).addTo(map);
+        marker1.bindPopup('<b>Gedung Sate</b><br>Bandung, Jawa Barat');
+
+        var marker2 = L.marker([-6.8899, 107.6068]).addTo(map);
+        marker2.bindPopup('<b>Kebun Binatang Bandung</b><br/>Tempat Wifi Keluarga Di Bandung');
+
+        var marker3 = L.marker([-6.7586, 107.6093]).addTo(map);
+        marker3.bindPopup('<b>Tangkuban Parahu</b><br>Bandung, Jawa Barat');
+
+        var marker4 = L.marker([-6.9373, 107.6034]).addTo(map);
+        marker4.bindPopup('<b>Gedung Sate</b><br>Bandung, Jawa Barat');
+        
+        // ==========================================
+        // 5. TAMBAHKAN 3 MARKER BARU
+        // ==========================================
+        
+        var marker5 = L.marker([-6.8335, 107.6111]).addTo(map);
+        marker5.bindPopup('<b>Dago Pakar</b><br>Tempat ngopi populer dengan pemandangan pegunungan.');
+
+        var marker6 = L.marker([-6.9012, 107.5876]).addTo(map);
+        marker6.bindPopup('<b>Trans Studio Bandung</b><br>Area hiburan dalam ruangan terbesar di Indonesia.');
+
+        var marker7 = L.marker([-6.8734, 107.6000]).addTo(map);
+        marker7.bindPopup('<b>Cihampelas Walk</b><br>Mal modern dengan konsep outdoor di kawasan_city.');
+        
+        // ==========================================
+        // 6. TAMBAHKAN LAYER CONTROL
+        // ==========================================
+        var baseMaps = {
+            "Street Map": L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png')
+        };
+        
+        var overlayMaps = {
+            "Marker": marker
+        };
+        
+        L.control.layers(baseMaps, overlayMaps).addTo(map);
+        
+        console.log('Peta berhasil dimuat!');
+    </script>
+</body>
+</html>
